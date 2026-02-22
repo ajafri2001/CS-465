@@ -1,10 +1,10 @@
-<div>
+<div *ngIf="isLoggedIn()">
     <button (click)="addTrip()" class="btn btn-info">Add Trip</button>
 </div>
 <div class="row">
-  @for (trip of tripsSignal(); track trip._id) {
+    @for (trip of tripsSignal(); track trip._id) {
     <div class="col-3">
-      <app-trip-card [trip]="trip"></app-trip-card>
+        <app-trip-card [trip]="trip"></app-trip-card>
     </div>
-  }
+    }
 </div>

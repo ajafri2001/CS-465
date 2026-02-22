@@ -4,6 +4,7 @@ import { TripCardComponent } from '../trip-card/trip-card.component';
 import { Trip } from '../models/trip';
 import { TripDataService } from '../services/trip-data';
 import { Router } from '@angular/router';
+import { AuthenticationService } from '../services/authentication';
 
 @Component({
   selector: 'app-trip-listing',
@@ -24,7 +25,8 @@ export class TripListingComponent implements OnInit {
 
   constructor(
     private tripDataService: TripDataService,
-    private router: Router
+    private router: Router,
+    private authService: AuthenticationService
   ) {
     console.log('trip-listing constructor');
   }
@@ -52,6 +54,10 @@ export class TripListingComponent implements OnInit {
           this.message.set('Error loading trips.');
         }
       });
+  }
+
+  public isLoggedIn(): boolean {
+    return this.authService.isLoggedIn(); // or check localStorage token
   }
 
   ngOnInit(): void {
