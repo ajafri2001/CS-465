@@ -1,12 +1,15 @@
 import { Component, signal } from '@angular/core';
+import { TripListingComponent } from './trip-listing/trip-listing.component';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [TripListingComponent, RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
+
 export class App {
   protected readonly title = signal('Travlr Getaways Admin!');
 }
